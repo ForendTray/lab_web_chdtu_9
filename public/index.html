@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Розклад занять</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <!-- Екран входу / реєстрації -->
+    <section id="login" class="card">
+      <h1>Розклад занять</h1>
+      <p id="message" role="status" aria-live="polite"></p>
+      <form id="authForm">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" name="email" placeholder="email@chdtu.edu.ua" required autocomplete="email">
+
+        <label for="loginPassword">Пароль (від 12 символів)</label>
+        <input id="loginPassword" type="password" name="password" minlength="12" maxlength="128" required autocomplete="current-password">
+
+        <button type="submit" id="btnLogin">Увійти</button>
+        <button type="button" id="btnShowRegister">Реєстрація</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" name="email" placeholder="email@chdtu.edu.ua" required autocomplete="email">
+
+        <label for="regPassword">Пароль (від 12 символів)</label>
+        <input id="regPassword" type="password" name="password" minlength="12" maxlength="128" required autocomplete="new-password">
+
+        <button type="submit" id="btnRegister">Створити обліковий запис</button>
+        <button type="button" id="btnShowLogin">Назад до входу</button>
+      </form>
+    </section>
+
+    <!-- Особистий кабінет -->
+    <section id="cabinet" class="card hidden">
+      <header class="cabinet-header">
+        <h1>Розклад занять</h1>
+        <div class="cabinet-meta">
+          <span id="lessonCount">0 занять</span>
+          <button type="button" id="btnLogout">Вийти</button>
+        </div>
+      </header>
+
+      <form id="lessonForm" class="lesson-form">
+        <input id="lessonId" type="hidden" name="id">
+        <label for="lessonTitle">Назва заняття</label>
+        <input id="lessonTitle" type="text" name="title" placeholder="Наприклад: Вища математика" required maxlength="120">
+
+        <div class="form-grid">
+          <label for="lessonDay">День тижня</label>
+          <select id="lessonDay" name="day" required>
+            <option value="mon">Понеділок</option>
+            <option value="tue">Вівторок</option>
+            <option value="wed">Середа</option>
+            <option value="thu">Четвер</option>
+            <option value="fri">П'ятниця</option>
+            <option value="sat">Субота</option>
+          </select>
+
+          <label for="lessonTime">Час</label>
+          <input id="lessonTime" type="text" name="lesson_time" placeholder="08:30" required maxlength="16">
+
+          <label for="lessonRoom">Аудиторія</label>
+          <input id="lessonRoom" type="text" name="room" placeholder="Ауд. 101" required maxlength="60">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="btnSaveLesson">Зберегти</button>
+          <button type="button" id="btnCancelLesson" class="btn-outline">Скасувати</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <label for="search">Пошук</label>
+        <input id="search" type="search" placeholder="Пошук за назвою або аудиторією...">
+
+        <label for="filter">Фільтр за днем</label>
+        <select id="filter">
+          <option value="">Усі дні</option>
+          <option value="mon">Понеділок</option>
+          <option value="tue">Вівторок</option>
+          <option value="wed">Середа</option>
+          <option value="thu">Четвер</option>
+          <option value="fri">П'ятниця</option>
+          <option value="sat">Субота</option>
+        </select>
+      </div>
+
+      <ul id="items"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

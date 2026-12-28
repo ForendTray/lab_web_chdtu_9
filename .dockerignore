@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+.env
+*.db
+*.db-wal
+*.db-shm
+evidence
+playwright-report
+test-results
