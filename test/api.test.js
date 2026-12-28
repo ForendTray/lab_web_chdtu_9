@@ -61,7 +61,7 @@ test('неправильний пароль → 401', async (t) => {
   }
 });
 
-test('успішний вхід → 200 + JWT (CI-FAIL-CHECK)', async (t) => {
+test('успішний вхід → 200 + JWT', async (t) => {
   const { app, db } = makeApp();
   try {
     await supertest(app)
@@ -70,7 +70,7 @@ test('успішний вхід → 200 + JWT (CI-FAIL-CHECK)', async (t) => {
     const res = await supertest(app)
       .post('/api/auth/login')
       .send({ email: 'user@example.com', password: 'TestPass12345!' });
-    assert.equal(res.status, 201);
+    assert.equal(res.status, 200);
     const body = res.body;
     assert.ok(body.token);
     assert.equal(typeof body.token, 'string');
